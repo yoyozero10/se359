@@ -43,7 +43,7 @@ jobs:
           exit-code: '0'          # Không fail build, chỉ báo cáo
 
       - name: Upload image scan to GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: 'trivy-image-results.sarif'
@@ -68,7 +68,7 @@ jobs:
           exit-code: '0'
 
       - name: Upload repo scan to GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: 'trivy-repo-results.sarif'
@@ -102,7 +102,7 @@ jobs:
           exit-code: '0'
 
       - name: Upload K8s scan to GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: 'trivy-k8s-results.sarif'
